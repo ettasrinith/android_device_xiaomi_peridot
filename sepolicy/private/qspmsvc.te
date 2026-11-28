@@ -1,0 +1,4 @@
+# The current qcom public qspmsvc.te no longer declares vendor_qspmsvc_exec,
+# but /system_ext/bin/qspmsvc must be labelled with a system_file_type exec type.
+# Declare it here (same attributes as qcom prebuilts/api/202404/private/qspmsvc.te).
+type vendor_qspmsvc_exec, exec_type, system_file_type, file_type;

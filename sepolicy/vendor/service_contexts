@@ -15,3 +15,8 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object
 
 # Mlipay
 vendor.xiaomi.hardware.mlipay.IMlipayService/default        u:object_r:hal_mlipay_service:s0
+
+# Diagnostic / Optional QTI & Xiaomi AIDL services
+vendor.qti.diaghal.Idiag/default                                     u:object_r:vendor_hal_diaghal_service:s0
+vendor.qti.snapdragonServices.ISnapdragonServices/default            u:object_r:vendor_hal_snapx_service:s0
+xiaomi.system.hypsys.common.IHypSysSsi/default                       u:object_r:vendor_hypsys_ssi_service:s0

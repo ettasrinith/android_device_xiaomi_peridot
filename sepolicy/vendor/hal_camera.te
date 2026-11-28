@@ -59,3 +59,6 @@ add_service(hal_camera_server, hal_camera_aon_service)
 add_service(hal_camera_server, hal_quickcamera_service)
 add_service(hal_camera_server, hal_aidlbgservice_service)
 add_hwservice(hal_camera_server, hal_camera_mivi_hwservice)
+get_prop(hal_camera_default, vendor_confqmaa)
+get_prop(hal_camera_default, vendor_wifi_version)
+dontaudit hal_camera_default shell_data_file:dir search;

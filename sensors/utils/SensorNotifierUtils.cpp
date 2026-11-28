@@ -66,7 +66,7 @@ disp_event_resp* parseDispEvent(int fd) {
         return nullptr;
     }
 
-    if (header.length < sizeof(header) || header.length > 4096) {
+    if (header.length < sizeof(disp_event_resp) + 1 || header.length > 4096) {
         LOG(WARNING) << "invalid display event length: " << header.length;
         return nullptr;
     }

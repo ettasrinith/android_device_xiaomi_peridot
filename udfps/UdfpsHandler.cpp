@@ -13,8 +13,13 @@
 
 #include <poll.h>
 #include <sys/ioctl.h>
-#include <fstream>
+#include <atomic>
+#include <bitset>
+#include <cerrno>
+#include <chrono>
+#include <cstring>
 #include <thread>
+#include <unistd.h>
 
 #include <display/drm/mi_disp.h>
 #include <linux/xiaomi_touch.h>
@@ -41,36 +46,7 @@ using ::aidl::android::hardware::biometrics::fingerprint::AcquiredInfo;
 
 namespace {
 
-static std::shared_ptr<disp_event_resp> parseDispEvent(int fd) {
-    disp_event header;
-    ssize_t headerSize = read(fd, &header, sizeof(header));
-    if (headerSize < sizeof(header)) {
-        LOG(ERROR) << "unexpected display event header size: " << headerSize;
-        return nullptr;
-    }
-
-    std::shared_ptr<disp_event_resp> response(static_cast<disp_event_resp*>(malloc(header.length)),
-                                              free);
-    if (!response) {
-        LOG(ERROR) << "failed to allocate memory for display event response";
-        return nullptr;
-    }
-    response->base = header;
-
-    int dataLength = response->base.length - sizeof(response->base);
-    if (dataLength < 0) {
-        LOG(ERROR) << "invalid data length: " << response->base.length;
-        return nullptr;
-    }
-
-    ssize_t dataSize = read(fd, &response->data, dataLength);
-    if (dataSize < dataLength) {
-        LOG(ERROR) << "unexpected display event data size: " << dataSize;
-        return nullptr;
-    }
-
-    return response;
-}
+constexpr size_t kDispEventBufSize = 1024;
 
 struct disp_base displayBasePrimary = {
         .flag = 0,
@@ -81,16 +57,30 @@ struct disp_base displayBasePrimary = {
 
 class PeridotUdfpsHandler : public UdfpsHandler {
   public:
-    void init(fingerprint_device_t* device) {
+    ~PeridotUdfpsHandler() override {
+        mActive = false;
+        if (mEventThread.joinable()) {
+            mEventThread.join();
+        }
+    }
+
+    void init(fingerprint_device_t* device) override {
         mDevice = device;
         disp_fd_ = android::base::unique_fd(open(DISP_FEATURE_PATH, O_RDWR));
+        if (!disp_fd_.ok()) {
+            PLOG(ERROR) << "failed to open " << DISP_FEATURE_PATH;
+        }
         touch_fd_ = android::base::unique_fd(open(TOUCH_DEV_PATH, O_RDWR));
+        if (!touch_fd_.ok()) {
+            PLOG(ERROR) << "failed to open " << TOUCH_DEV_PATH;
+        }
 
         // Thread to listen for fod ui changes
-        std::thread([this]() {
+        mActive = true;
+        mEventThread = std::thread([this]() {
             android::base::unique_fd fd(open(DISP_FEATURE_PATH, O_RDWR));
-            if (fd < 0) {
-                LOG(ERROR) << "failed to open " << DISP_FEATURE_PATH << " , err: " << fd;
+            if (!fd.ok()) {
+                PLOG(ERROR) << "failed to open " << DISP_FEATURE_PATH;
                 return;
             }
 
@@ -100,7 +90,7 @@ class PeridotUdfpsHandler : public UdfpsHandler {
                     .type = MI_DISP_EVENT_FOD,
             };
             if (ioctl(fd.get(), MI_DISP_IOCTL_REGISTER_EVENT, &displayEventRequest) < 0) {
-                LOG(ERROR) << "failed to register FOD event";
+                PLOG(ERROR) << "failed to register FOD event";
                 return;
             }
 
@@ -110,84 +100,145 @@ class PeridotUdfpsHandler : public UdfpsHandler {
                     .revents = 0,
             };
 
-            while (true) {
-                int rc = poll(&dispEventPoll, 1, -1);
+            uint8_t buf[kDispEventBufSize];
+            while (mActive) {
+                int rc = poll(&dispEventPoll, 1, 100);
                 if (rc < 0) {
-                    LOG(ERROR) << "failed to poll " << DISP_FEATURE_PATH << ", err: " << rc;
+                    if (errno == EINTR) {
+                        continue;
+                    }
+                    PLOG(ERROR) << "failed to poll " << DISP_FEATURE_PATH;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                    continue;
+                }
+                if (rc == 0) {
                     continue;
                 }
 
-                std::shared_ptr<disp_event_resp> response = parseDispEvent(fd.get());
-                if (!response) {
+                if (dispEventPoll.revents & (POLLERR | POLLHUP | POLLNVAL)) {
+                    LOG(ERROR) << "display event fd error, revents: " << dispEventPoll.revents;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                    continue;
+                }
+                if (!(dispEventPoll.revents & POLLIN)) {
                     continue;
                 }
 
-                if (response->base.type != MI_DISP_EVENT_FOD) {
-                    LOG(ERROR) << "unexpected display event: " << response->base.type;
+                ssize_t bytesRead = read(fd.get(), buf, sizeof(buf));
+                if (bytesRead == 0) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+                    continue;
+                }
+                if (bytesRead < 0) {
+                    if (errno != EINTR && errno != EAGAIN) {
+                        PLOG(ERROR) << "failed to read display event";
+                        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+                    }
                     continue;
                 }
 
-                int value = response->data[0];
-                LOG(DEBUG) << "received data: " << std::bitset<8>(value);
+                size_t offset = 0;
+                bool handled = false;
+                while (offset + sizeof(disp_event_resp) + 1 <= static_cast<size_t>(bytesRead)) {
+                    disp_event_resp resp{};
+                    std::memcpy(&resp.base, buf + offset, sizeof(resp.base));
+                    if (resp.base.length < sizeof(disp_event_resp) + 1 ||
+                        offset + resp.base.length > static_cast<size_t>(bytesRead)) {
+                        LOG(WARNING) << "invalid display event length: " << resp.base.length
+                                     << " (bytesRead=" << bytesRead << ")";
+                        break;
+                    }
 
-                bool localHbmUiReady = value & LOCAL_HBM_UI_READY;
-                bool requestLowBrightnessCapture = value & FOD_LOW_BRIGHTNESS_CAPTURE;
+                    uint8_t value = buf[offset + sizeof(disp_event_resp)];
+                    offset += resp.base.length;
 
-                mDevice->extCmd(mDevice, COMMAND_NIT,
-                                localHbmUiReady
-                                        ? (requestLowBrightnessCapture ? TARGET_BRIGHTNESS_110NIT
-                                                                       : TARGET_BRIGHTNESS_1000NIT)
-                                        : TARGET_BRIGHTNESS_OFF);
+                    if (resp.base.type != MI_DISP_EVENT_FOD) {
+                        LOG(ERROR) << "unexpected display event: " << resp.base.type;
+                        continue;
+                    }
+
+                    handled = true;
+                    LOG(DEBUG) << "received data: " << std::bitset<8>(value);
+
+                    bool localHbmUiReady = value & LOCAL_HBM_UI_READY;
+                    bool requestLowBrightnessCapture = value & FOD_LOW_BRIGHTNESS_CAPTURE;
+
+                    mDevice->extCmd(mDevice, COMMAND_NIT,
+                                    localHbmUiReady
+                                            ? (requestLowBrightnessCapture ? TARGET_BRIGHTNESS_110NIT
+                                                                           : TARGET_BRIGHTNESS_1000NIT)
+                                            : TARGET_BRIGHTNESS_OFF);
+                }
+
+                if (!handled) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+                }
             }
-        }).detach();
+        });
     }
 
-    void onFingerDown(uint32_t x, uint32_t y, float /*minor*/, float /*major*/) {
+    void onFingerDown(uint32_t x, uint32_t y, float /*minor*/, float /*major*/) override {
         if (mAuthSuccess) return;
-        LOG(DEBUG) << __func__ << "x: " << x << ", y: " << y;
+        LOG(DEBUG) << __func__ << " x: " << x << ", y: " << y;
 
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_X, x);
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_Y, y);
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_PRESSED);
 
-        // Update fod_finger_state node in case hwmodule polls it
-        struct touch_mode_request touchRequest = {
-                .mode = TOUCH_MODE_FOD_FINGER_STATE,
-                .value = 1,
-        };
-        ioctl(touch_fd_.get(), TOUCH_IOC_SET_CUR_VALUE, &touchRequest);
+        if (touch_fd_.ok()) {
+            // Update fod_finger_state node in case hwmodule polls it
+            struct touch_mode_request touchRequest = {
+                    .mode = TOUCH_MODE_FOD_FINGER_STATE,
+                    .value = 1,
+            };
+            if (ioctl(touch_fd_.get(), TOUCH_IOC_SET_CUR_VALUE, &touchRequest) < 0) {
+                PLOG(ERROR) << "failed to set TOUCH_MODE_FOD_FINGER_STATE=1";
+            }
+        }
 
-        // Request HBM
-        struct disp_local_hbm_req displayLhbmRequest = {
-                .base = displayBasePrimary,
-                .local_hbm_value = LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT,
-        };
-        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        if (disp_fd_.ok()) {
+            // Request HBM
+            struct disp_local_hbm_req displayLhbmRequest = {
+                    .base = displayBasePrimary,
+                    .local_hbm_value = LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT,
+            };
+            if (ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest) < 0) {
+                PLOG(ERROR) << "failed to enable local HBM";
+            }
+        }
     }
 
-    void onFingerUp() {
+    void onFingerUp() override {
         LOG(DEBUG) << __func__;
 
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_X, 0);
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_Y, 0);
         mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_RELEASED);
 
-        // Disable HBM
-        struct disp_local_hbm_req displayLhbmRequest = {
-                .base = displayBasePrimary,
-                .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
-        };
-        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest);
+        if (disp_fd_.ok()) {
+            // Disable HBM
+            struct disp_local_hbm_req displayLhbmRequest = {
+                    .base = displayBasePrimary,
+                    .local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP,
+            };
+            if (ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &displayLhbmRequest) < 0) {
+                PLOG(ERROR) << "failed to disable local HBM";
+            }
+        }
 
-        // Update fod_finger_state node in case hwmodule polls it
-        struct touch_mode_request touchRequest = {
-                .mode = TOUCH_MODE_FOD_FINGER_STATE,
-                .value = 0,
-        };
-        ioctl(touch_fd_.get(), TOUCH_IOC_SET_CUR_VALUE, &touchRequest);
+        if (touch_fd_.ok()) {
+            // Update fod_finger_state node in case hwmodule polls it
+            struct touch_mode_request touchRequest = {
+                    .mode = TOUCH_MODE_FOD_FINGER_STATE,
+                    .value = 0,
+            };
+            if (ioctl(touch_fd_.get(), TOUCH_IOC_SET_CUR_VALUE, &touchRequest) < 0) {
+                PLOG(ERROR) << "failed to set TOUCH_MODE_FOD_FINGER_STATE=0";
+            }
+        }
     }
 
-    void onAcquired(int32_t result, int32_t vendorCode) {
+    void onAcquired(int32_t result, int32_t vendorCode) override {
         LOG(DEBUG) << __func__ << " result: " << result << " vendorCode: " << vendorCode;
         switch (static_cast<AcquiredInfo>(result)) {
             case AcquiredInfo::GOOD:
@@ -207,7 +258,7 @@ class PeridotUdfpsHandler : public UdfpsHandler {
         }
     }
 
-    void onAuthenticationSucceeded() {
+    void onAuthenticationSucceeded() override {
         mAuthSuccess = true;
         onFingerUp();
         std::thread([this]() {
@@ -216,13 +267,15 @@ class PeridotUdfpsHandler : public UdfpsHandler {
         }).detach();
     }
 
-    void onAuthenticationFailed() { onFingerUp(); }
+    void onAuthenticationFailed() override { onFingerUp(); }
 
   private:
-    fingerprint_device_t* mDevice;
+    fingerprint_device_t* mDevice = nullptr;
     android::base::unique_fd disp_fd_;
     android::base::unique_fd touch_fd_;
-    bool mAuthSuccess = false;
+    std::atomic<bool> mActive{false};
+    std::atomic<bool> mAuthSuccess{false};
+    std::thread mEventThread;
 };
 
 static UdfpsHandler* create() {

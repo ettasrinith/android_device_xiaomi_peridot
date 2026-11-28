@@ -26,3 +26,4 @@ hal_client_domain(hal_graphics_composer_default, vendor_hal_displayfeature_xiaom
 hal_client_domain(hal_graphics_composer_default, vendor_hal_citsensorservice_xiaomi)
 add_service(hal_graphics_composer_default, vendor_mistcdisplay_service)
 add_service(hal_graphics_composer_default, vendor_miclstc_service)
+dontaudit hal_graphics_composer_default system_prop:file { getattr open read map };

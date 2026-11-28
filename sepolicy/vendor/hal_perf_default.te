@@ -1,0 +1,13 @@
+allow vendor_hal_perf_default proc_walt:dir search;
+allow vendor_hal_perf_default proc_walt:file rw_file_perms;
+r_dir_file(vendor_hal_perf_default, system_server)
+r_dir_file(vendor_hal_perf_default, hal_audio_default)
+r_dir_file(vendor_hal_perf_default, hal_fingerprint_default)
+r_dir_file(vendor_hal_perf_default, vendor_shsusrd)
+dontaudit vendor_hal_perf_default self:capability net_admin;
+allow vendor_hal_perf_default sysfs_thermal:file w_file_perms;
+allow vendor_hal_perf_default thermal_data_file:dir { getattr open read search watch };
+r_dir_file(vendor_hal_perf_default, hal_camera_default)
+allow vendor_hal_perf_default hal_camera_default:file rw_file_perms;
+allow vendor_hal_perf_default mediacodec:dir { search read };
+allow vendor_hal_perf_default mediacodec:file read;

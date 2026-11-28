@@ -1,0 +1,2 @@
+type vendor_hal_diaghal_service, service_manager_type;
+dontaudit vendor_dpmd vendor_hal_diaghal_service:service_manager find;
