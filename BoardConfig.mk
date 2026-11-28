@@ -97,13 +97,13 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 
 # Kernel cmdline/bootconfig (matches stock HyperOS + Neoteric cnb GKI targets)
-# Debug: androidboot.selinux=permissive, remove before release
+# SELinux: enforcing
 BOARD_KERNEL_CMDLINE := \
     disable_dma32=on \
     video=vfb:640x400,bpp=32,memsize=3072000 \
     swinfo.fingerprint=peridot:$(NEOTERIC_VERSION) \
     mtdoops.fingerprint=peridot:$(NEOTERIC_VERSION) \
-    androidboot.selinux=permissive
+    androidboot.selinux=enforcing
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -202,6 +202,8 @@ SOONG_CONFIG_SENSORS_XIAOMI_USES_SINGLE_TAP_SENSOR := true
 
 # Sepolicy (device/qcom/sepolicy_vndr/SEPolicy.mk is already included via BoardConfigNeoteric.mk)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 
 # Vendor security patch
 VENDOR_SECURITY_PATCH := 2026-02-01

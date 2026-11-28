@@ -6,4 +6,6 @@
 <resources>
     <!-- Show battery cycle count -->
     <bool name="config_show_battery_cycle_count">true</bool>
+    <!-- Neoteric Settings: enable battery information page on peridot -->
+    <bool name="config_show_battery_info">true</bool>
 </resources>
