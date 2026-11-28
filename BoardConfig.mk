@@ -52,6 +52,7 @@ BOARD_SUPPORTS_OPENSOURCE_STHAL := false
 BOARD_SUPPORTS_SOUND_TRIGGER := true
 BOARD_USES_ALSA_AUDIO := true
 TARGET_USES_QCOM_MM_AUDIO := true
+TARGET_PROVIDES_AUDIO_HAL := true
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := peridot
@@ -70,7 +71,6 @@ BOARD_USES_QCOM_HARDWARE := true
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml
 
-DEVICE_FRAMEWORK_MANIFEST_FILE += $(DEVICE_PATH)/configs/hidl/framework_manifest.xml
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/configs/hidl/manifest_vendor.xml \
     $(DEVICE_PATH)/configs/hidl/manifest_non_qmaa.xml \
