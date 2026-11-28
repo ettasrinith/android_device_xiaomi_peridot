@@ -9,4 +9,5 @@
 #include <display/drm/mi_disp.h>
 
 bool readBool(int fd);
+bool readStateEnabled(int fd);
 disp_event_resp* parseDispEvent(int fd);
