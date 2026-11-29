@@ -1,4 +1,13 @@
-# The current qcom public qspmsvc.te no longer declares vendor_qspmsvc_exec,
-# but /system_ext/bin/qspmsvc must be labelled with a system_file_type exec type.
-# Declare it here (same attributes as qcom prebuilts/api/202404/private/qspmsvc.te).
+# The current qcom public qspmsvc.te declares vendor_qspmsvc without domain rules
+# because qcom migrated generic private policy to vendor_perfservice. Keep qspmsvc
+# transitioning cleanly out of init; perfservice owns adding vendor_qspmsvc_service.
+typeattribute vendor_qspmsvc coredomain;
 type vendor_qspmsvc_exec, exec_type, system_file_type, file_type;
+
+init_daemon_domain(vendor_qspmsvc)
+binder_use(vendor_qspmsvc)
+binder_call(vendor_qspmsvc, system_server)
+binder_service(vendor_qspmsvc)
+hal_client_domain(vendor_qspmsvc, hal_thermal)
+allow vendor_qspmsvc vendor_qspmsvc_service:service_manager find;
+dontaudit vendor_qspmsvc vendor_qspmsvc_service:service_manager add;

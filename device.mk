@@ -580,4 +580,3 @@ PRODUCT_PACKAGES += \
     peridot_compat_matrix_lineage
 
 # Parts
-PRODUCT_PACKAGES += XiaomiParts

@@ -56,3 +56,4 @@ hal_client_domain(vendor_hal_citsensorservice_xiaomi_default, hal_graphics_alloc
 hal_client_domain(vendor_hal_citsensorservice_xiaomi_default, hal_graphics_composer)
 type vendor_hypsys_ssi_service, service_manager_type;
 dontaudit vendor_hal_citsensorservice_xiaomi_default vendor_hypsys_ssi_service:service_manager find;
+dontaudit vendor_hal_citsensorservice_xiaomi_default system_prop:file { getattr open read map };
