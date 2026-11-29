@@ -14,3 +14,8 @@ set_prop(vendor_init, vendor_qcc_prop)
 set_prop(vendor_init, vendor_camera_prop)
 set_prop(vendor_init, vendor_fp_prop)
 set_prop(vendor_init, vendor_fp_info_prop)
+
+# persist.radio.restart_rild / persist.backup.ntpServer / coresight symlink
+dontaudit vendor_init radio_prop:file r_file_perms;
+dontaudit vendor_init default_prop:property_service set;
+allow vendor_init sysfs:lnk_file setattr;
