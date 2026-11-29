@@ -9,7 +9,6 @@ allow vendor_hal_perf_default sysfs_thermal:file w_file_perms;
 allow vendor_hal_perf_default thermal_data_file:dir { getattr open read search watch };
 r_dir_file(vendor_hal_perf_default, hal_camera_default)
 allow vendor_hal_perf_default hal_camera_default:file rw_file_perms;
-allow vendor_hal_perf_default mediacodec:dir { search read };
-allow vendor_hal_perf_default mediacodec:file read;
+r_dir_file(vendor_hal_perf_default, mediacodec)
 r_dir_file(vendor_hal_perf_default, vendor_hal_poweroptservice_qti)
 r_dir_file(vendor_hal_perf_default, hal_graphics_composer_default)
