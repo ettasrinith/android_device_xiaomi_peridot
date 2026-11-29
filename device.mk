@@ -301,6 +301,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
+# Thermal HAL (framework thermal status for apps/ADPF)
+PRODUCT_PACKAGES += android.hardware.thermal-service.qti
+
 # Media
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/codec2/media_codecs_c2_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2_audio.xml
