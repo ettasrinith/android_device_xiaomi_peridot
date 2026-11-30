@@ -555,17 +555,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fastbootd
 
-# Debug (boot debugging, remove before release)
-ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
-PRODUCT_PACKAGES += \
-    init.peridot.debug.rc \
-    peridot-debuglog.sh
-
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.adb.secure=0 \
-    service.adb.root=1
-endif
-
 
 # Skia VK (threaded Ganesh) renderengine + ADPF power hints
 PRODUCT_SYSTEM_PROPERTIES += \
