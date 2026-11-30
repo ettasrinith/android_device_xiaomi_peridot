@@ -103,3 +103,7 @@
 /vendor/bin/qrtr-lookup u:object_r:vendor_qrtr_exec:s0
 /data/vendor/qrtr(/.*)? u:object_r:vendor_peridot_qrtr_data_file:s0
 /dev/0:0:0:[0-9]                                    u:object_r:vendor_ufs_lun4_bsg_device:s0
+
+# Laminar GPU frequency floor (AOSPA ShadeDark)
+/sys/class/kgsl/kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
+/sys/devices/platform/soc/[0-9a-f]+\.qcom,kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
