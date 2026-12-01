@@ -150,7 +150,7 @@ fi
 	echo 633600 > /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
 
 # Reset the RT boost, which is 1024 (max) by default.
-echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
+echo 128 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
 echo 0-2 > /dev/cpuset/background/cpus

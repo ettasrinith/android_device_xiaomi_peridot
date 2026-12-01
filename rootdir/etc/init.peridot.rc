@@ -271,6 +271,7 @@ on property:vendor.post_boot.parsed=1
     write /proc/sys/vm/dirty_ratio 20
     write /proc/sys/vm/dirty_background_ratio 10
     write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/compact_unevictable_allowed 0
 
 on property:sys.boot_completed=1
     write /dev/kmsg "start qrtr-lookup after Boot completed "
