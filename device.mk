@@ -533,6 +533,7 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/commonsys/display \
     vendor/qcom/opensource/commonsys-intf/display \
     vendor/qcom/opensource/dataservices \
+    vendor/qcom/opensource/thermal-hal \
     vendor/qcom/opensource/usb/etc
 
 # Media
