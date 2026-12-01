@@ -256,3 +256,6 @@ ro.config.vc_call_vol_steps=11
 
 # WLAN
 wifi.aware.interface=wifi-aware0
+
+# Idle refresh timer support
+ro.surface_flinger.support_kernel_idle_timer=true

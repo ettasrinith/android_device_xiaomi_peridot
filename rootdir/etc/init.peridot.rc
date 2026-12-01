@@ -132,6 +132,16 @@ on init
     chmod 0664 /dev/cpuctl/misc/tasks
     mkdir /dev/cpuset/small-window
     mkdir /dev/cpuctl/small-window
+    mkdir /dev/cpuset/hal-display
+    chown root system /dev/cpuset/hal-display
+    chown root system /dev/cpuset/hal-display/cpus
+    chmod 0664 /dev/cpuset/hal-display/cpus
+    write /dev/cpuset/hal-display/cpus 0-2
+    write /dev/cpuset/hal-display/mems 0
+    chown root system /dev/cpuset/hal-display/tasks
+    chown root system /dev/cpuset/hal-display/cgroup.procs
+    chmod 0664 /dev/cpuset/hal-display/tasks
+    chmod 0664 /dev/cpuset/hal-display/cgroup.procs
 
 on fs
     mkdir /dev/logfs 0771 system system
@@ -223,6 +233,44 @@ on property:persist.vendor.ssr.restart_level=ALL_ENABLE
 #Disable WLAN SSR recovery
 on property:persist.vendor.ssr.restart_level=ALL_DISABLE
     write /sys/kernel/cnss/recovery 0
+
+on property:vendor.post_boot.parsed=1
+    # Setup runtime cpus
+    write /dev/cpuset/background/cpus 0-1
+    write /dev/cpuset/restricted/cpus 0-2
+    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/foreground_window/cpus 0-6
+    write /dev/cpuset/system-background/cpus 0-2
+    write /dev/cpuset/top-app/cpus 0-7
+
+    # Configure uclamp
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
+
+    # uclamp.max
+    write /dev/cpuctl/background/cpu.uclamp.max 30
+    write /dev/cpuctl/system-background/cpu.uclamp.max 40
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 50
+
+    # cpu.shares
+    write /dev/cpuctl/top-app/cpu.shares 4096
+    write /dev/cpuctl/foreground/cpu.shares 3072
+    write /dev/cpuctl/system/cpu.shares 3072
+    write /dev/cpuctl/camera-daemon/cpu.shares 3072
+    write /dev/cpuctl/nnapi-hal/cpu.shares 2048
+    write /dev/cpuctl/system-background/cpu.shares 768
+    write /dev/cpuctl/background/cpu.shares 512
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+
+    # CPUSets
+    setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
+    setprop dalvik.vm.dex2oat-threads 4
+
+    # Memory Tuning
+    write /proc/sys/vm/dirty_writeback_centisecs 1000
+    write /proc/sys/vm/dirty_ratio 20
+    write /proc/sys/vm/dirty_background_ratio 10
+    write /proc/sys/vm/swappiness 60
 
 on property:sys.boot_completed=1
     write /dev/kmsg "start qrtr-lookup after Boot completed "

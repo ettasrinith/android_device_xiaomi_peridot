@@ -43,7 +43,7 @@ ro.hardware.fp.fod=true
 ro.hardware.fp.mievent=true
 
 # Graphics
-debug.sf.set_idle_timer_ms=1100
+ro.surface_flinger.set_idle_timer_ms=800
 persist.vendor.dc_backlight.enable=false
 ro.vendor.display.adaptive_hdr.enable=true
 ro.vendor.display.ai_disp.enable=false
