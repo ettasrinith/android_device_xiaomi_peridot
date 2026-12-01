@@ -569,10 +569,6 @@ PRODUCT_SYSTEM_PROPERTIES += \
     debug.hwui.use_hint_manager=true \
     debug.sf.enable_adpf_cpu_hint=true
 
-# Enable EXPENSIVE_RENDERING mode 4 (0x10A5 GPU floor) for background blur
-PRODUCT_VENDOR_PROPERTIES += \
-    vendor.perf.expensive_rendering=1
-
 # QTI components (audio HAL/helpers built from hardware/qcom-caf/sm8650/audio)
 TARGET_COMMON_QTI_COMPONENTS := \
     av \
