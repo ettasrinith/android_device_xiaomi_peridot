@@ -21,3 +21,4 @@ allow vendor_wcnss_service vendor_modem_data_file:file { append create getattr o
 
 get_prop(vendor_wcnss_service, vendor_radio_prop)
 allow vendor_wcnss_service vendor_persist_bluetooth_file:dir search;
+allow vendor_wcnss_service mnt_vendor_file:file getattr;

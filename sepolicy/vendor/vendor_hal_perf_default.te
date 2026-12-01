@@ -1,0 +1,4 @@
+# Perf HAL binder/configfs rules from xiaomi-8635-clo.
+# vendor_shsusrd access is already covered by r_dir_file() in hal_perf_default.te.
+binder_call(vendor_hal_perf_default, surfaceflinger)
+allow vendor_hal_perf_default configfs:dir search;

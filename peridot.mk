@@ -10,11 +10,12 @@ TARGET_BOARD_PLATFORM := pineapple
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# Inherit from peridot device first: PRODUCT_COPY_FILES is first-match-wins,
+# so device.mk perf configs must be registered before neoteric-target.mk.
+$(call inherit-product, device/xiaomi/peridot/device.mk)
+
 # Inherit from the Neoteric configuration.
 $(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
-
-# Inherit from peridot device
-$(call inherit-product, device/xiaomi/peridot/device.mk)
 
 PRODUCT_NAME := peridot
 PRODUCT_DEVICE := peridot

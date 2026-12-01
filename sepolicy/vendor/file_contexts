@@ -107,3 +107,6 @@
 # Laminar GPU frequency floor (AOSPA ShadeDark)
 /sys/class/kgsl/kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
 /sys/devices/platform/soc/[0-9a-f]+\.qcom,kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
+
+# IR
+/dev/lirc0 u:object_r:lirc_device:s0
