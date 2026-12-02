@@ -84,7 +84,7 @@
                        0x4349C000, 2035200, 0x434A0000, 1066000,
                        0X43C20000, 4096" />
 
-    <!-- Type="201", Camera App Launch Boost (peridot, generated from powerhint.json CAMERA_LAUNCH) -->
+    <!-- Type="201", Camera App Launch Boost (peridot) -->
         <Config
             Id="0x00001081" Type="201" Enable="true" Timeout="600" Target="cliffs"
             Resources="0x40800200, 2150, 0x40800000, 2361, 0x40800100, 1344, 0x4303C000, 1555000,
@@ -926,11 +926,6 @@
         <Config
                 Id="0x00001040" Enable="true" Timeout="0" Target="pineapple,cliffs"
                 Resources="0x40000000, 0x0" />
-
-    <!-- Expensive rendering (peridot, generated from powerhint.json EXPENSIVE_RENDERING) -->
-        <Config
-            Id="0x000010A5" Enable="true" Timeout="0" Target="pineapple,cliffs"
-            Resources="0x4280C000, 633" />
 
     <!-- Doze hint -->
     <Config

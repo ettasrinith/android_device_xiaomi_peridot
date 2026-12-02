@@ -62,6 +62,10 @@ on boot
 
     # Initialize stock normal thermal scenario (0) for mi_thermald
     write /sys/devices/virtual/thermal/thermal_message/sconfig 0
+
+    # Laminar GPU devfreq floor
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
     
     # Xiaomi touch
     chown system system /dev/xiaomi-touch
