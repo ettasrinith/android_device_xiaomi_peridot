@@ -1,1 +1,5 @@
 dontaudit system_app vendor_mpctl_prop:file r_file_perms;
+
+# Power profile / thermal (/sys/class/thermal/thermal_message/sconfig)
+allow system_app sysfs_thermal:dir search;
+allow system_app sysfs_thermal:file rw_file_perms;
