@@ -20,7 +20,6 @@ android_app {
     privileged: true,
 
     static_libs: [
-        "org.lineageos.settings.resources",
         "androidx.preference_preference",
         "androidx.core_core",
     ],
