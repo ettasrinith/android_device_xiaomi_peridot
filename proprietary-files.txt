@@ -1432,6 +1432,11 @@ vendor/bin/pm-proxy
 vendor/bin/pm-service
 vendor/bin/port-bridge
 vendor/bin/power_off_alarm
+# Poweropt
+vendor/bin/poweropt-service
+vendor/etc/init/poweropt-service.rc
+vendor/lib64/libpowercallback.so
+vendor/lib64/libpowercore.so
 vendor/bin/ppd
 vendor/bin/qcc-vendor
 vendor/bin/qconfigfunctest
