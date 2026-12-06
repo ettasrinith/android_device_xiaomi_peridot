@@ -1,9 +1,9 @@
 [
     {
-        "remote": "neoteric",
-        "repository": "android_hardware_xiaomi",
+        "remote": "github",
+        "repository": "ettasrinith/android_hardware_xiaomi",
         "target_path": "hardware/xiaomi",
-        "revision": "cnb"
+        "revision": "lineage-24.0-peridot"
     },
     {
         "remote": "github",
@@ -18,14 +18,14 @@
         "revision": "main"
     },
     {
-        "remote": "neoteric",
-        "repository": "android_hardware_qcom_display",
+        "remote": "github",
+        "repository": "ettasrinith/android_hardware_qcom_display",
         "target_path": "hardware/qcom-caf/sm8650/display",
         "revision": "cnb-8650"
     },
     {
-        "remote": "neoteric",
-        "repository": "android_hardware_qcom_audio",
+        "remote": "github",
+        "repository": "ettasrinith/android_hardware_qcom_audio",
         "target_path": "hardware/qcom-caf/sm8650/audio",
         "revision": "cnb-8650"
     },
