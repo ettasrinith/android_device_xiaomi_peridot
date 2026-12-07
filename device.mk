@@ -20,17 +20,18 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 
 # Qualcomm
-# Use stock/peridot blobs for alarm, adreno, dsprpcd, media, qseecomd, wfd, and display composer
+# QTI components (audio HAL/helpers built from hardware/qcom-caf/sm8650/audio)
 TARGET_COMMON_QTI_COMPONENTS := \
-    audio \
     av \
     bt \
-    gps \
-    overlay \
     perf \
     telephony \
     usb \
+    wfd \
     wlan
+
+TARGET_USE_AIDL_QTI_BT_AUDIO := true
+TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
 
 $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 
@@ -126,9 +127,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
 # Bluetooth
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth.audio-impl
-
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
@@ -196,6 +194,10 @@ $(foreach display_id, 4630947195234848131 4630947033261136259 463094654558005517
     $(eval PRODUCT_COPY_FILES += \
         $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_$(display_id).xml \
     ))
+
+# DRM: expose liboemcrypto to the vendor linker namespace (peridot-clo ref)
+PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
+    $(LOCAL_PATH)/configs/linker/vendor-linker.config.json
 
 # DRM
 PRODUCT_PACKAGES += \
