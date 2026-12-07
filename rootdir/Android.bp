@@ -84,6 +84,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.aospa.rc",
+    src: "etc/init.aospa.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "init.qcom.factory.rc",
     src: "etc/init.qcom.factory.rc",
     sub_dir: "init/hw",

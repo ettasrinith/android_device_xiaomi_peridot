@@ -224,6 +224,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.qcom.factory.rc \
+    init.aospa.rc \
     init.peridot.rc \
     init.qcom.rc \
     init.recovery.qcom.rc \
