@@ -1,0 +1,37 @@
+//
+// Copyright (C) 2017-2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "XiaomiParts",
+    defaults: [
+        "SettingsLibDefaults",
+    ],
+
+    srcs: [
+        "src/**/*.java",
+    ],
+    certificate: "platform",
+    resource_dirs: ["res"],
+    platform_apis: true,
+    system_ext_specific: true,
+    privileged: true,
+
+    static_libs: [
+        "androidx.preference_preference",
+        "androidx.core_core",
+    ],
+
+    required: [
+        "privapp_whitelist_org.aospa.settings.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_org.aospa.settings.xml",
+    src: "permissions/privapp_whitelist_org.aospa.settings.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

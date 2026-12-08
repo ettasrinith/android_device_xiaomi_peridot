@@ -519,5 +519,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
     frameworks/native/data/etc/android.hardware.wifi.aware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.aware.xml
 
+# Parts (thermal profile tile)
+PRODUCT_PACKAGES += \
+    XiaomiParts
+
 # Vendor
 $(call inherit-product, vendor/xiaomi/peridot/peridot-vendor.mk)
