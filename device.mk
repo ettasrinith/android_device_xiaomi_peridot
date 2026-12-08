@@ -370,8 +370,7 @@ PRODUCT_PACKAGES += \
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power-service \
-    android.hardware.power-V4-ndk.vendor \
-    libqti-perfd-client
+    android.hardware.power-V4-ndk.vendor
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
@@ -527,7 +526,6 @@ $(call inherit-product, vendor/xiaomi/peridot/peridot-vendor.mk)
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
-    hardware/qcom-caf/common/libqti-perfd-client \
     hardware/qcom/wlan \
     hardware/qcom-caf/sm8650 \
     hardware/qcom-caf/sm8650/audio \
