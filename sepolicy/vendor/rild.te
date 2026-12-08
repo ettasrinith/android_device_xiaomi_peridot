@@ -10,3 +10,8 @@ set_prop(rild, vendor_radio_prop)
 set_prop(rild, vendor_ssr_prop)
 set_prop(rild, vendor_usb_prop)
 set_prop(rild, vendor_deviceid_prop)
+
+# Read default properties and start qcom-sh via ctl.start
+dontaudit rild default_prop:file r_file_perms;
+get_prop(rild, ctl_default_prop)
+set_prop(rild, ctl_start_prop)

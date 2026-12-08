@@ -96,7 +96,17 @@
 
 # QRTR
 /vendor/bin/qrtr-lookup u:object_r:vendor_qrtr_exec:s0
+/data/vendor/qrtr(/.*)? u:object_r:vendor_peridot_qrtr_data_file:s0
+/dev/0:0:0:[0-9]                                    u:object_r:vendor_ufs_lun4_bsg_device:s0
 
 # Laminar GPU frequency floor (AOSPA ShadeDark)
 /sys/class/kgsl/kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
 /sys/devices/platform/soc/[0-9a-f]+\.qcom,kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
+
+# Authsecret / KeyMint / Weaver (NXP generic AIDL HALs)
+/(vendor|system/vendor)/bin/hw/android\.hardware\.authsecret-service\.nxp u:object_r:hal_authsecret_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.security\.keymint3-service\.strongbox\.nxp u:object_r:vendor_hal_keymint_strongbox_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.nxp u:object_r:vendor_hal_weaver_default_exec:s0
+
+# IR
+/dev/lirc0 u:object_r:lirc_device:s0

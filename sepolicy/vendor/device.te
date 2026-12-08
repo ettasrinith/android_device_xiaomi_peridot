@@ -10,3 +10,6 @@ type vendor_miev_device, dev_type;
 
 # Touch
 type touchfeature_device, dev_type;
+
+# IR (LineageOS AIDL IR HAL)
+type lirc_device, dev_type;
