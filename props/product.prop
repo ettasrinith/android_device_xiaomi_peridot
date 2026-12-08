@@ -26,3 +26,7 @@ bluetooth.profile.vcp.controller.enabled=false
 
 # Media
 media.stagefright.audio.deep=true
+
+# LMK
+ro.lmk.relaxed_available_memory=true
+ro.lmk.swap_compression_ratio=2
