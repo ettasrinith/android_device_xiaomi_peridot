@@ -19,6 +19,14 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 # pKVM
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 
+# Skia VK (threaded Ganesh) renderengine + ADPF power hints
+PRODUCT_SYSTEM_PROPERTIES += \
+    debug.renderengine.backend=skiavkthreaded \
+    debug.hwui.renderer=skiavk \
+    debug.hwui.use_hint_manager=true \
+    debug.sf.enable_adpf_cpu_hint=true \
+    debug.sf.adpf_gpu_sf=true
+
 # Qualcomm
 # QTI components (audio HAL/helpers built from hardware/qcom-caf/sm8650/audio)
 TARGET_COMMON_QTI_COMPONENTS := \
@@ -204,6 +212,7 @@ PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
 # Fingerprint
+$(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.xiaomi
 
