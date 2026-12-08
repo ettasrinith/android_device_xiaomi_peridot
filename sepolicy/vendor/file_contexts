@@ -93,3 +93,10 @@
 /dev/xiaomi-touch u:object_r:touchfeature_device:s0
 /sys/devices/virtual/touch/touch_dev/ear_sensor u:object_r:sysfs_tp_virtual_prox:s0
 /sys/devices/virtual/touch/touch_dev/palm_sensor u:object_r:sysfs_tp_virtual_prox:s0
+
+# QRTR
+/vendor/bin/qrtr-lookup u:object_r:vendor_qrtr_exec:s0
+
+# Laminar GPU frequency floor (AOSPA ShadeDark)
+/sys/class/kgsl/kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
+/sys/devices/platform/soc/[0-9a-f]+\.qcom,kgsl-3d0/devfreq(/.*)? u:object_r:vendor_sysfs_devfreq:s0
