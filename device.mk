@@ -321,6 +321,9 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,fal
 $(call soong_config_set,lineage_health,fast_charge_node,/sys/class/qcom-battery/fastcharge_enable)
 $(call soong_config_set,lineage_health,fast_charge_value_none,0)
 $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,1)
+
+# Thermal HAL (framework thermal status for apps/ADPF)
+PRODUCT_PACKAGES += android.hardware.thermal-service.qti
 $(call soong_config_set,lineage_health,fast_charge_value_super_fast_charge,2)
 
 # Media
