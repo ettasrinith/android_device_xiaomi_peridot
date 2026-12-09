@@ -409,7 +409,6 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    device/xiaomi/peridot-prebuilt \
     hardware/qcom-caf/sm8650 \
     hardware/qcom-caf/sm8650/audio \
     hardware/qcom-caf/sm8650/display \
