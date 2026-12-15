@@ -1,6 +1,9 @@
 # CIT
 vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default   u:object_r:vendor_hal_citsensorservice_xiaomi_service:s0
 
+# Touch
+vendor.lineage.touch.IHighTouchPollingRate/default u:object_r:hal_lineage_touch_service:s0
+
 # Camera
 vendor.xiaomi.hardware.quickcamera.IQuickCameraService/default u:object_r:hal_quickcamera_service:s0
 vendor.xiaomi.hardware.aidlbgservice.IBGService/default           u:object_r:hal_aidlbgservice_service:s0
