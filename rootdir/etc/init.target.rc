@@ -116,6 +116,10 @@ on boot
     setprop persist.device_config.system_performance.enable_time_based_gc_triggering true
     setprop persist.device_config.system_performance.time_based_gc_triggering_via_integral true
     setprop persist.device_config.system_performance.native_alloc_time_based_gc_triggering_bugfix true
+    # Enable Graphite RenderEngine rollout flags (paired with
+    # debug.renderengine.graphite=true in device.mk)
+    setprop persist.device_config.core_graphics.graphite_renderengine_preview_rollout true
+    setprop persist.device_config.core_graphics.graphite_renderengine_preview2_rollout true
     write /dev/cpuset/audio-app/cpus 0-1
     # Add a cpuset for the camera daemon
     # We want all cores for camera
