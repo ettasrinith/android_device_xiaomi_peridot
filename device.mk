@@ -23,9 +23,13 @@ PRODUCT_VENDOR_PROPERTIES += dalvik.vm.enable_time_based_gc_trigger=true
 # pKVM
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 
-# Skia VK (threaded Ganesh) renderengine + ADPF power hints
+# Graphite Vulkan renderengine + ADPF power hints
+# (debug.renderengine.graphite forces the graphite_renderengine flag in
+# FlagManager; backend prop intentionally unset so SF auto-selects Graphite)
 PRODUCT_SYSTEM_PROPERTIES += \
-    debug.renderengine.backend=skiavkthreaded \
+    debug.renderengine.graphite=true \
+    debug.renderengine.graphite_preview_optin=true \
+    debug.renderengine.graphite_preview2_optin=true \
     debug.hwui.renderer=skiavk \
     debug.hwui.use_hint_manager=true \
     debug.sf.enable_adpf_cpu_hint=true \
