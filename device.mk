@@ -20,6 +20,12 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 # com.android.art.rw flag enabled, set in init.target.rc on boot)
 PRODUCT_VENDOR_PROPERTIES += dalvik.vm.enable_time_based_gc_trigger=true
 
+# DeviceConfig bootstrap defaults (applied once on first boot by
+# DeviceConfigBootstrapValues; persist.device_config.* props are not
+# imported into DeviceConfig/aconfig storage)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/device-config-defaults:$(TARGET_COPY_OUT_SYSTEM)/etc/device-config-defaults
+
 # pKVM
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 

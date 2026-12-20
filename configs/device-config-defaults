@@ -1,0 +1,5 @@
+system_performance:com.android.art.rw.flags.enable_time_based_gc_triggering=enabled
+system_performance:com.android.art.rw.flags.time_based_gc_triggering_via_integral=enabled
+system_performance:com.android.art.rw.flags.native_alloc_time_based_gc_triggering_bugfix=enabled
+core_graphics:com.android.graphics.surfaceflinger.flags.graphite_renderengine_preview_rollout=enabled
+core_graphics:com.android.graphics.surfaceflinger.flags.graphite_renderengine_preview2_rollout=enabled
