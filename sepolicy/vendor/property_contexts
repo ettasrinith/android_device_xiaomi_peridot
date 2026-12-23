@@ -191,3 +191,6 @@ persist.vendor.nfc.nxp.lx_debug_mask u:object_r:vendor_nfc_nxp_prop:s0
 
 # IR
 vendor.ir.carrier_freqs u:object_r:vendor_ir_prop:s0
+
+# GPP
+vendor.gpp. u:object_r:vendor_sys_gpp_prop:s0
