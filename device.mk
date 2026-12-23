@@ -433,7 +433,17 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/xiaomi \
     vendor/qcom/opensource/commonsys-intf/display \
     vendor/qcom/opensource/commonsys/display \
+    vendor/qcom/opensource/power \
     vendor/qcom/opensource/usb/etc
+
+# Preserve the existing PowerHAL build flags after moving to Soong.
+ifeq ($(TARGET_USES_INTERACTION_BOOST),true)
+$(call soong_config_set_bool,qtipower,interaction_boost,true)
+endif
+
+ifneq ($(TARGET_TAP_TO_WAKE_NODE),)
+$(call soong_config_set,qtipower,tap_to_wake_node,$(TARGET_TAP_TO_WAKE_NODE))
+endif
 
 # Sensors
 PRODUCT_PACKAGES += \
