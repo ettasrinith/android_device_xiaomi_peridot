@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+/* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * All rights reserved.
+ * Confidential and Proprietary - Qualcomm Technologies, Inc.
+ */
+-->
+
+<WorkloadConfigs>
+    <WLConfigResources>
+        <!-- Reference XML parameters/-->
+        <!--Workload Name="com.miHoYo.hkrpg" LE="600" Target="tuna" Type="1" Weight="2" /-->
+        <Workload Name="com.tencent.mm"                        LE="537"   Target="cliffs" />
+        <Workload Name="com.levelinfinite.sgameGlobal"         LE="10465" Target="cliffs" />
+        <Workload Name="com.tencent.tmgp.pubgmhd"              LE="8875"  Target="cliffs" />
+        <Workload Name="com.ss.android.ugc.aweme"              LE="2000"   Target="cliffs" />
+        <Workload Name="com.facebook.katana"                   LE="433"   Target="cliffs" />
+        <Workload Name="com.android.chrome"                    LE="642"   Target="cliffs" />
+        <Workload Name="com.tencent.qqlivei18n.us"             LE="7052"  Target="cliffs" />
+        <Workload Name="com.gameloft.android.ANMP.GloftA8HM"   LE="7268"  Target="cliffs" />
+        <Workload Name="com.whatsapp"                          LE="1537"  Target="cliffs" />
+        <Workload Name="com.pubg.imobile"                      LE="8875"  Target="cliffs" />
+        <Workload Name="com.tencent.ig"                        LE="8875"  Target="cliffs" />
+        <Workload Name="com.carxtech.sr"                       LE="11000" Target="cliffs" />
+        <Workload Name="com.feralinteractive.tombraider_android" LE="11500" Target="cliffs" />
+        <Workload Name="com.feralinteractive.gridlegends_android" LE="11000" Target="cliffs" />
+        <Workload Name="com.kurogame.wutheringwaves.global"    LE="11500" Target="cliffs" />
+        <Workload Name="com.HoYoverse.Nap"                     LE="11000" Target="cliffs" />
+        <Workload Name="com.miHoYo.GenshinImpact"              LE="11500" Target="cliffs" />
+        <Workload Name="com.HoYoverse.hkrpgoversea"            LE="10500" Target="cliffs" />
+        <Workload Name="com.activision.callofduty.shooter"     LE="9000"  Target="cliffs" />
+        <Workload Name="com.proxima.dfm"                       LE="10000" Target="cliffs" />
+        <Workload Name="com.garena.game.df"                    LE="10000" Target="cliffs" />
+        <Workload Name="com.dts.freefiremax"                   LE="8000"  Target="cliffs" />
+        <Workload Name="com.netease.newspike"                  LE="8500"  Target="cliffs" />
+        <Workload Name="com.mobile.legends"                    LE="8500"  Target="cliffs" />
+        <Workload Name="com.gameloft.android.ANMP.GloftA9HM"   LE="9500"  Target="cliffs" />
+
+    </WLConfigResources>
+</WorkloadConfigs>

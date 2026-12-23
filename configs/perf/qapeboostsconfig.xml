@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+/* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * All rights reserved.
+ * Confidential and Proprietary - Qualcomm Technologies, Inc.
+ */
+-->
+
+<QapeBoostConfigs>
+    <QapePerfBoost>
+        <!-- Game Play Generic Profiles for cliffs (3 clusters: 0=Gold, 1=Silver, 2=Prime) -->
+        <!-- Light games (Class 0): clean full-IPC WALT adaptive floor on Gold & Prime -->
+        <Config
+            Id="0x1" Enable="true" Timeout="0" Target="cliffs" Class="0"
+            Resources="0x40808000, 787200, 0x4080C000, 1401600,
+                       0x40808200, 787200, 0x4080C200, 1459200" />
+
+        <!-- Medium games (Class 1): balanced WALT adaptive floors -->
+        <Config
+            Id="0x1" Enable="true" Timeout="0" Target="cliffs" Class="1"
+            Resources="0x40808000, 1190400, 0x4080C000, 1593600,
+                       0x40808200, 1209600, 0x4080C200, 1651200" />
+
+        <!-- Heavy games (Class 2): responsive WALT adaptive floors across Gold, Silver, Prime -->
+        <Config
+            Id="0x1" Enable="true" Timeout="0" Target="cliffs" Class="2"
+            Resources="0x40808000, 1401600, 0x4080C000, 2073600,
+                       0x40808100, 1113600, 0x4080C100, 1593600,
+                       0x40808200, 1459200, 0x4080C200, 2150400" />
+
+        <!-- Game Play Specific Profiles for cliffs -->
+        <Config
+            Id="0x1" Package="com.pubg.imobile" Enable="true" Timeout="0" Target="cliffs" Fps="60"
+            Resources="0x40808000, 1190400, 0x4080C000, 2073600,
+                       0x40808200, 1209600, 0x4080C200, 1766400" />
+        <Config
+            Id="0x1" Package="com.pubg.imobile" Enable="true" Timeout="0" Target="cliffs" Fps="90"
+            Resources="0x40808000, 1401600, 0x4080C000, 2073600,
+                       0x40808200, 1459200, 0x4080C200, 2150400" />
+        <Config
+            Id="0x1" Package="com.pubg.imobile" Enable="true" Timeout="0" Target="cliffs" Fps="120"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808100, 1344000, 0x4080C100, 1843200,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+
+        <Config
+            Id="0x1" Package="com.tencent.ig" Enable="true" Timeout="0" Target="cliffs" Fps="60"
+            Resources="0x40808000, 1190400, 0x4080C000, 2073600,
+                       0x40808200, 1209600, 0x4080C200, 1766400" />
+        <Config
+            Id="0x1" Package="com.tencent.ig" Enable="true" Timeout="0" Target="cliffs" Fps="90"
+            Resources="0x40808000, 1401600, 0x4080C000, 2073600,
+                       0x40808200, 1459200, 0x4080C200, 2150400" />
+        <Config
+            Id="0x1" Package="com.tencent.ig" Enable="true" Timeout="0" Target="cliffs" Fps="120"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808100, 1344000, 0x4080C100, 1843200,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+
+        <Config
+            Id="0x1" Package="com.tencent.tmgp.pubgmhd" Enable="true" Timeout="0" Target="cliffs" Fps="60"
+            Resources="0x40808000, 1190400, 0x4080C000, 2073600,
+                       0x40808200, 1209600, 0x4080C200, 1766400" />
+        <Config
+            Id="0x1" Package="com.tencent.tmgp.pubgmhd" Enable="true" Timeout="0" Target="cliffs" Fps="90"
+            Resources="0x40808000, 1401600, 0x4080C000, 2073600,
+                       0x40808200, 1459200, 0x4080C200, 2150400" />
+        <Config
+            Id="0x1" Package="com.tencent.tmgp.pubgmhd" Enable="true" Timeout="0" Target="cliffs" Fps="120"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808100, 1344000, 0x4080C100, 1843200,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+
+        <Config
+            Id="0x1" Package="com.miHoYo.GenshinImpact" Enable="true" Timeout="0" Target="cliffs"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+        <Config
+            Id="0x1" Package="com.miHoYo.Yuanshen" Enable="true" Timeout="0" Target="cliffs"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+        <Config
+            Id="0x1" Package="com.HoYoverse.hkrpgoversea" Enable="true" Timeout="0" Target="cliffs"
+            Resources="0x40808000, 1497600, 0x4080C000, 2073600,
+                       0x40808200, 1459200, 0x4080C200, 2150400" />
+        <Config
+            Id="0x1" Package="com.kurogame.wutheringwaves.global" Enable="true" Timeout="0" Target="cliffs"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+        <Config
+            Id="0x1" Package="com.HoYoverse.Nap" Enable="true" Timeout="0" Target="cliffs"
+            Resources="0x40808000, 1593600, 0x4080C000, 2361600,
+                       0x40808200, 1651200, 0x4080C200, 2457600" />
+
+        <!-- Minimalistic Jank Rescuer (MJR) Profiles for cliffs -->
+        <Config
+            Id="0x2" Enable="true" Timeout="200" Target="cliffs" Class="2" RescueLevel="1"
+            RescueResources="0x40808000, 1593600, 0x4080C000, 2361600,
+                             0x40808200, 1651200, 0x4080C200, 2457600" />
+        <Config
+            Id="0x2" Enable="true" Timeout="200" Target="cliffs" Class="2" RescueLevel="2"
+            RescueResources="0x40808000, 2073600, 0x4080C000, 2361600,
+                             0x40808200, 1766400, 0x4080C200, 2457600" />
+        <Config
+            Id="0x2" Enable="true" Timeout="200" Target="cliffs" Class="2" RescueLevel="3"
+            RescueResources="0x40808000, 2073600, 0x4080C000, 2572800,
+                             0x40808200, 1900800, 0x4080C200, 2668800" />
+        <Config
+            Id="0x2" Enable="true" Timeout="200" Target="cliffs" Class="2" RescueLevel="4"
+            RescueResources="0x42804000, 2" />
+        <Config
+            Id="0x2" Enable="true" Timeout="200" Target="cliffs" Class="2" RescueLevel="5"
+            RescueResources="0x40808000, 2073600, 0x4080C000, 2572800,
+                             0x40808200, 1900800, 0x4080C200, 2668800,
+                             0x42804000, 2" />
+        <Config
+            Id="0x2" Enable="true" Timeout="500" Target="cliffs" Class="2" RescueLevel="6"
+            RescueResources="0x40808000, 2073600, 0x4080C000, 2361600,
+                             0x40808200, 1766400, 0x4080C200, 2457600" />
+    </QapePerfBoost>
+</QapeBoostConfigs>
