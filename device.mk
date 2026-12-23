@@ -38,8 +38,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
     debug.renderengine.graphite_preview2_optin=true \
     debug.hwui.renderer=skiavk \
     debug.hwui.use_hint_manager=true \
-    debug.sf.enable_adpf_cpu_hint=true \
-    debug.sf.adpf_gpu_sf=true
+    debug.sf.enable_adpf_cpu_hint=true
 
 # Qualcomm
 # QTI components (audio HAL/helpers built from hardware/qcom-caf/sm8650/audio)
