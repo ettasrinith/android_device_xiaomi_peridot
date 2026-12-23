@@ -122,16 +122,14 @@ public class PowerProfileTileService extends TileService {
             return;
         }
 
-        if (isFirstBoot()) {
-            Log.i(TAG, "First boot detected, initializing DEFAULT profile");
-            applyProfile(PowerProfile.DEFAULT);
-            return;
-        }
-
+        // Read-only refresh: never write sconfig from onStartListening.
+        // mi_thermald may auto-select a scenario this enum does not know;
+        // overwriting it with DEFAULT here would destroy that policy.
+        // Profiles are written only on explicit user tap (onClick).
         PowerProfile current = getCurrentProfile();
         if (current == PowerProfile.UNKNOWN) {
-            Log.w(TAG, "Unknown thermal profile detected, falling back to DEFAULT");
-            applyProfile(PowerProfile.DEFAULT);
+            Log.w(TAG, "Unknown thermal profile detected; showing UNKNOWN without writing");
+            updateTileState(PowerProfile.UNKNOWN, false);
         } else {
             // Preserve live sconfig set externally; only refresh tile UI.
             updateTileState(current, true);

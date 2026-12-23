@@ -61,7 +61,7 @@ on boot
     chown system system /sys/class/thermal/thermal_message/cpu_nolimit_temp
 
     # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 19
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
 
     # Laminar GPU devfreq floor
     chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
