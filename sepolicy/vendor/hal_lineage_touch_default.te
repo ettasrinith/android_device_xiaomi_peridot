@@ -3,7 +3,7 @@ type hal_lineage_touch_default, domain;
 type hal_lineage_touch_default_exec, exec_type, vendor_file_type, file_type;
 # Service type for vendor.lineage.touch.IHighTouchPollingRate/default
 # (see service_contexts); declared here so the mapping resolves.
-type hal_lineage_touch_service, vendor_service, service_manager_type;
+type hal_lineage_touch_service, hal_service_type, protected_service, service_manager_type;
 
 init_daemon_domain(hal_lineage_touch_default)
 
