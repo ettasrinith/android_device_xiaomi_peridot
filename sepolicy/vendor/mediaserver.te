@@ -3,3 +3,4 @@ allow mediaserver vendor_sys_video_prop:file read;
 get_prop(mediaserver, vendor_video_prop)
 hal_client_domain(mediaserver, vendor_hal_qconfig)
 get_prop(mediaserver, vendor_display_prop)
+get_prop(mediaserver, vendor_sys_gpp_prop)
