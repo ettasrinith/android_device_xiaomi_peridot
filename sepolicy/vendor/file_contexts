@@ -111,3 +111,6 @@
 
 # IR
 /dev/lirc0 u:object_r:lirc_device:s0
+
+# Poweropt service (ships in vendor/perf component)
+/vendor/bin/poweropt-service u:object_r:vendor_hal_poweroptservice_qti_exec:s0

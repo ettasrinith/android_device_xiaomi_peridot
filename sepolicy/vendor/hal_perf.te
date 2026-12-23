@@ -1,0 +1,7 @@
+# Perf HAL 3.0 — subset of xiaomi-8635-clo changes that only uses
+# types already defined in this tree (skip undefined sysfs_transparent_hugepage
+# and hal_camera_default for now).
+allow vendor_hal_perf_default kernel:process setsched;
+allow vendor_hal_perf_default sysfs_thermal:file rw_file_perms;
+allow vendor_hal_perf_default thermal_data_file:dir { add_name read remove_name search watch write };
+allow vendor_hal_perf_default thermal_data_file:file { create getattr open read rename setattr unlink write };

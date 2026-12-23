@@ -1,0 +1,8 @@
+# Xiaomi poweropt-service domain, declared here because AOSPA
+# sepolicy_vndr has no pineapple poweroptservice policy (only blair
+# vendor_poweroptservice exists there). Rules mirror cnb device policy.
+type vendor_hal_poweroptservice_qti, domain;
+type vendor_hal_poweroptservice_qti_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_hal_poweroptservice_qti)
+binder_use(vendor_hal_poweroptservice_qti)
