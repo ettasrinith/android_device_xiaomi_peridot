@@ -60,7 +60,7 @@ on boot
     chown system system /sys/class/thermal/thermal_message/board_sensor_temp_comp
     chown system system /sys/class/thermal/thermal_message/cpu_nolimit_temp
 
-    # Set thermal mode to mgame
+    # Initialize stock normal thermal scenario (0) for mi_thermald
     write /sys/devices/virtual/thermal/thermal_message/sconfig 0
 
     # Laminar GPU devfreq floor
