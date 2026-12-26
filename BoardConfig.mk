@@ -175,6 +175,9 @@ ENABLE_VENDOR_RIL_SERVICE := true
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
+# Pentas (peridot fork in ettasrinith/android_packages_apps_Pentas)
+include packages/apps/Pentas/sepolicy/sepolicy.mk
+
 # Vendor security patch
 VENDOR_SECURITY_PATCH := 2026-02-01
 
