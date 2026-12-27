@@ -66,6 +66,32 @@ on boot
     # Laminar GPU devfreq floor
     chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
     chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+
+    # Pentas clock tuning: GPU devfreq ceiling/governor + cpufreq scaling nodes
+    # (clusters policy0/policy3/policy7 per init.kernel.post_boot-cliffs_default_3_4_1.sh;
+    # SELinux grants are in packages/apps/Pentas/sepolicy)
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy3/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy3/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy3/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy3/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
     
     # Xiaomi touch
     chown system system /dev/xiaomi-touch
