@@ -52,8 +52,6 @@ BOARD_SUPPORTS_SOUND_TRIGGER := true
 BOARD_USES_ALSA_AUDIO := true
 TARGET_USES_QCOM_MM_AUDIO := true
 TARGET_USES_INTERACTION_BOOST := true
-# AOSPA vendor/qcom/common (blobs) ships perf component under vendor/perf, not perf-legacy
-TARGET_PERF_COMPONENT_VARIANT := perf
 
 TARGET_PROVIDES_AUDIO_HAL := true
 
