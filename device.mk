@@ -444,6 +444,12 @@ ifneq ($(TARGET_TAP_TO_WAKE_NODE),)
 $(call soong_config_set,qtipower,tap_to_wake_node,$(TARGET_TAP_TO_WAKE_NODE))
 endif
 
+# Xiaomi sensor sub-HAL gesture sensors (framework overlay expects
+# org.lineageos.sensor.double_tap / single_tap / udfps)
+$(call soong_config_set_bool,SENSORS_XIAOMI,USES_UDFPS_SENSOR,true)
+$(call soong_config_set_bool,SENSORS_XIAOMI,USES_DOUBLE_TAP_SENSOR,true)
+$(call soong_config_set_bool,SENSORS_XIAOMI,USES_SINGLE_TAP_SENSOR,true)
+
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.xiaomi-multihal
