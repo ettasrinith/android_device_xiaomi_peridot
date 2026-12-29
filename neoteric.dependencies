@@ -3,7 +3,7 @@
         "remote": "github",
         "repository": "ettasrinith/android_hardware_xiaomi",
         "target_path": "hardware/xiaomi",
-        "revision": "lineage-24.0-peridot"
+        "revision": "cnb"
     },
     {
         "remote": "github",
@@ -15,7 +15,7 @@
         "remote": "github",
         "repository": "ettasrinith/android_vendor_xiaomi_peridot",
         "target_path": "vendor/xiaomi/peridot",
-        "revision": "main"
+        "revision": "cnb"
     },
     {
         "remote": "github",
@@ -39,6 +39,12 @@
         "remote": "neoteric",
         "repository": "android_vendor_qcom_opensource_arpal-lx",
         "target_path": "hardware/qcom-caf/sm8650/audio/primary-hal",
+        "revision": "cnb-8650"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_audioreach-graphservices",
+        "target_path": "hardware/qcom-caf/sm8650/audio/graphservices",
         "revision": "cnb-8650"
     }
 ]
