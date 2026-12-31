@@ -55,6 +55,9 @@ TARGET_USES_INTERACTION_BOOST := true
 
 TARGET_PROVIDES_AUDIO_HAL := true
 
+# Biometrics: the proprietary AOSPA face-enrollment backend is unavailable.
+$(call soong_config_set_bool,peridot,disable_paranoid_sense,true)
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := peridot
 TARGET_NO_BOOTLOADER := true
