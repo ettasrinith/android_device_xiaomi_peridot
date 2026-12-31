@@ -53,6 +53,9 @@ TARGET_COMMON_QTI_COMPONENTS := \
 
 TARGET_USE_AIDL_QTI_BT_AUDIO := true
 TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
+# Kernel is built from source (device/xiaomi/peridot/kernel/kernel-platform.mk);
+# keep device/qcom/common dlkm prebuilt kernel platform from overriding it.
+TARGET_USES_KERNEL_PLATFORM := false
 
 $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 
