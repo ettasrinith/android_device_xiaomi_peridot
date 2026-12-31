@@ -494,7 +494,6 @@ PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
-    WfdCommon \
     xiaomi-telephony-stub
 
 PRODUCT_COPY_FILES += \
