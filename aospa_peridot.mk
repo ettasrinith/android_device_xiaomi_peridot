@@ -17,6 +17,9 @@ $(call inherit-product, device/xiaomi/peridot/device.mk)
 # Inherit from the AOSPA configuration.
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
+# ParanoidSense needs AOSPA's proprietary face-unlock impl (missing from this tree).
+PRODUCT_PACKAGES -= ParanoidSense
+
 PRODUCT_NAME := aospa_peridot
 PRODUCT_DEVICE := peridot
 PRODUCT_MANUFACTURER := Xiaomi
